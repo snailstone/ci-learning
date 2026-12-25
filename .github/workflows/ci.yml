@@ -1,0 +1,36 @@
+name: C Language CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Show GitHub information
+        run: |
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF"
+          echo "Commit: $GITHUB_SHA"
+          echo "Actor: $GITHUB_ACTOR"
+
+      - name: Show system information
+        run: |
+          uname -a
+          gcc --version
+          pwd
+          ls -la
+
+      - name: Show Git information
+        run: |
+          git log -1 --oneline
+          git rev-parse HEAD
+
+      - name: Run CI script
+        run: bash ci.sh

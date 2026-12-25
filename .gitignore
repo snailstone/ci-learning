@@ -1,0 +1,4 @@
+/t1
+*.o
+core
+core.*
