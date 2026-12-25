@@ -1,36 +1,31 @@
-name: C Language CI
+name: C build matrix
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-test:
+  test:
+    name: ${{ matrix.compiler }} / ${{ matrix.profile }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+        profile: [debug, release]
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
-      - name: Show GitHub information
-        run: |
-          echo "Event: $GITHUB_EVENT_NAME"
-          echo "Repository: $GITHUB_REPOSITORY"
-          echo "Branch: $GITHUB_REF"
-          echo "Commit: $GITHUB_SHA"
-          echo "Actor: $GITHUB_ACTOR"
-
-      - name: Show system information
-        run: |
-          uname -a
-          gcc --version
-          pwd
-          ls -la
-
-      - name: Show Git information
-        run: |
-          git log -1 --oneline
-          git rev-parse HEAD
-
-      - name: Run CI script
+      - name: Build and run max tests
+        env:
+          CC: ${{ matrix.compiler }}
+          PROFILE: ${{ matrix.profile }}
         run: bash ci.sh

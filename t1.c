@@ -13,15 +13,23 @@ int max(int a, int b)
     }
 }
 
+static unsigned checks;
+
+int check_max(int a, int b, int expected)
+{
+    ++checks;
+    return max(a, b) == expected;
+}
+
 int main(void)
 {
-    assert(max(8, 2) == 8);
-    assert(max(3, 5) == 5);
-    assert(max(4, 4) == 4);
-    assert(max(-5, -3) == -3);
-    assert(max(0, -1) == 0);
+    assert(check_max(8, 2, 8));
+    assert(check_max(3, 5, 5));
+    assert(check_max(4, 4, 4));
+    assert(check_max(-5, -3, -3));
+    assert(check_max(0, -1, 0));
 
-    printf("All tests passed!\n");
+    printf("[PASS] max: %u checks\n", checks);
 
     return 0;
 }
